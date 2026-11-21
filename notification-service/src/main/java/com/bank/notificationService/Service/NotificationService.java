@@ -67,11 +67,11 @@ public class NotificationService {
 
         // Implement SMS / Email notification logic here.
 
-        log.info(
-                "Notification triggered for account: {}, subject: {}",
-                accountNumber,
-                subject
-        );
+       log.info("--------------");
+       log.info("Account:",accountNumber);
+       log.info("Subject",subject);
+       log.info("Message",message);
+       log.info("--------------");
     }
 
     @KafkaListener(topics = "transaction.completed")
