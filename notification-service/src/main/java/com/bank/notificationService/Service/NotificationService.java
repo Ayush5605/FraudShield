@@ -166,5 +166,51 @@ public class NotificationService {
 
     }
 
+    @KafkaListener(topics = "payment.completed")
+    public void consumePaymentCompleted(@Payload Map<String, Object> payload) {
+
+        try{
+
+            String accountNumber=(String)payload.get("accountNumber");
+            String amount=payload.get("amount").toString();
+
+            sendAlert(accountNumber,
+                    "PAYMENT SUCCESSFULL",
+                    String.format(
+                            "Payment of %s completed."+
+                                    "Razorpay ID: %s",
+                            amount,payload.get("razorpayPaymentId")
+                    ));
+
+        }catch(Exception e){
+            log.error("Erros sending payment completed notification",e.getMessage());
+
+        }
+
+    }
+
+    @KafkaListener(topics = "payment.failed")
+    public void consumePaymentFailed(@Payload Map<String, Object> payload) {
+
+        try{
+
+            String accountNumber=(String)payload.get("accountNumber");
+            String amount=payload.get("amount").toString();
+
+            sendAlert(accountNumber,
+                    "PAYMENT FAILED",
+                    String.format(
+                            "Payment of %s completed."+
+                                    "Please try again or contact our support",
+                            amount
+                    ));
+
+        }catch(Exception e){
+            log.error("Erros sending payment failed notification",e.getMessage());
+
+        }
+
+    }
+
 
 }
