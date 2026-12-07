@@ -29,9 +29,9 @@ server:
 
 #Razorpay config.
 razorpay:
-  key-id: rzp_test_U2tjMlZ3FUZBSN
-  key-secret: C5ldC0X7F0ekDOPMJQQHd070
-  webhook-secret:
+  key-id: ${RAZORPAY_KEY_ID}
+  key-secret: ${RAZORPAY_KEY_SECRET}
+  webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
 
 management:
   endpoints:
