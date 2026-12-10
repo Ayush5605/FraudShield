@@ -47,7 +47,7 @@ The architecture combines REST-based communication for request/response operatio
 
 The diagram below illustrates the high-level service architecture and the relationships between the gateway, payment, transaction, account, fraud detection, notification, and infrastructure components.
 
-![FraudShield Microservices Architecture](docs/architecture.webp)
+![FraudShield Microservices Architecture](https://gitdiagram.com/ayush5605/fraudshield)
 
 ### Architecture at a glance
 
